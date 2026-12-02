@@ -1,0 +1,1 @@
+const LOJA = {"nome": "Bolos do Sítio Empório", "descricao": "Bolos caseiros, salgados e muito mais", "horario": "", "contato": "", "whatsapp": "", "entregaGratisAPartir": 80, "prefixoPedido": "BSE"};

@@ -1,0 +1,1 @@
+const CATALOGO = {categorias:[{nome:"Categoria exemplo",produtos:[{nome:"Produto exemplo",descricao:"Descrição",preco:20,ingredientes:["Ingrediente A"]},{nome:"Produto com opções",variacoes:[{nome:"Pequeno",preco:10},{nome:"Grande",preco:18}]}]}],adicionais:[{name:"Adicional exemplo",price:3}]};
