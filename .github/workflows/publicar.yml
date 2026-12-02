@@ -1,0 +1,33 @@
+name: Publicar cardapio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair cardapio
+        run: |
+          mkdir extracted site
+          unzip -q bolos-do-sitio-emporio-v1.zip -d extracted
+          index=$(find extracted -name index.html -type f | head -n 1)
+          test -n "$index"
+          cp -a "$(dirname "$index")/." site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deployment
